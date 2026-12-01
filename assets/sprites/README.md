@@ -33,8 +33,8 @@ Sheets are horizontal strips with a fixed frame size (declared in the manifest):
 | `player_front` / `player_back` | 3 | 0 = standing, 1/2 = a foot lifted; walk plays 1,0,2,0 |
 | `ped_a`, `ped_b`, `ped_c` | 2 | stride / standing; all face left |
 | `librarian_walk` | 2 | 0 = long stride, 1 = standing, feet together; faces left, flipped for rightward travel |
-| `librarian_read` | 2 | 0 = closed book, 1 = reading (rest pose); drawn facing SW, flipped to face SE |
-| `librarian_station` | 2 | the same desk and stool WITHOUT the monk, registered to `librarian_read` |
+| `librarian_read` | 2 | 0 = quill raised to the inkwell, 1 = writing in the open manuscript (rest pose); drawn facing SW, flipped to face SE |
+| `librarian_station` | 1 | the same working desk WITHOUT the monk, registered to `librarian_read` |
 
 Cars are single images; `wheel_<colour>.png` is a disc cut from that car's own
 wheel, drawn over the baked wheel and rotated as it drives (geometry in
