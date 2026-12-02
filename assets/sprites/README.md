@@ -29,7 +29,7 @@ Sheets are horizontal strips with a fixed frame size (declared in the manifest):
 
 | Sheet | Frames | Notes |
 | --- | --- | --- |
-| `player_side` | 2 | 0 = long stride, 1 = legs together; faces left |
+| `player_side` | 3 | 0 = long stride, 1 = passing pose mid-walk, 2 = standing still with feet together (idle); faces left |
 | `player_front` / `player_back` | 3 | 0 = standing, 1/2 = a foot lifted; walk plays 1,0,2,0 |
 | `ped_a`, `ped_b`, `ped_c` | 2 | stride / standing; all face left |
 | `librarian_walk` | 2 | 0 = long stride, 1 = standing, feet together; faces left, flipped for rightward travel |
