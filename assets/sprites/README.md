@@ -31,14 +31,37 @@ Sheets are horizontal strips with a fixed frame size (declared in the manifest):
 | --- | --- | --- |
 | `player_side` | 3 | 0 = long stride, 1 = passing pose mid-walk, 2 = standing still with feet together (idle); faces left |
 | `player_front` / `player_back` | 3 | 0 = standing, 1/2 = a foot lifted; walk plays 1,0,2,0 |
-| `ped_a`, `ped_b`, `ped_c` | 2 | stride / standing; all face left |
+| `ped_a`, `ped_b`, `ped_c` | 2 | stride / standing; `ped_a` and `ped_b` face left, `ped_c` faces right |
+| `ped_suit`, `ped_jogger` | 2 | long stride / a second pose (narrower stride, or both feet down); face right. The AI would not draw the suit's legs together, so it is a stride swap |
 | `librarian_walk` | 2 | 0 = long stride, 1 = standing, feet together; faces left, flipped for rightward travel |
 | `librarian_read` | 2 | 0 = quill raised to the inkwell, 1 = writing in the open manuscript (rest pose); drawn facing SW, flipped to face SE |
 | `librarian_station` | 1 | the same working desk WITHOUT the monk, registered to `librarian_read` |
 
-Cars are single images; `wheel_<colour>.png` is a disc cut from that car's own
-wheel, drawn over the baked wheel and rotated as it drives (geometry in
-`CAR_WHEELS`). The bookcase sprite includes its gallery and spiral stair.
+Cars are single images, 400px wide (`car_white`, `car_red`, `car_yellow`, `car_blue`,
+`car_van`, `car_pickup`, `car_coupe`, `car_police`); `wheel_<name>.png` is a disc cut from
+that car's own wheel, drawn over the baked wheel and rotated as it drives (geometry in
+`CAR_WHEELS`). Each lane picks a random car from `CAR_TYPES` and re-rolls it every time it
+wraps, so a new car needs a `car_<name>` + `wheel_<name>` image, a `CAR_WHEELS` entry, a
+`CAR_TYPES` entry (native facing, plus `size`/`fill` if it needs them) and manifest entries;
+`config/__tests__/carTypes.test.ts` fails if any piece is missing. The bookcase sprite
+includes its gallery and spiral stair.
+
+The pavement works the same way: each of the five movers picks a random type from
+`PED_TYPES` and re-rolls it on every wrap, with a speed rolled from the type's range.
+`skater_a`, `skater_b`, `cyclist_a` and `cyclist_b` are single images (art authored at 2×,
+about 90–105px tall like the walkers); a skateboarder hops now and then and a cyclist bobs
+(`helpers/moverBob.ts`). The bike wheels do not spin: they are mostly see-through, so a disc
+drawn over the baked wheel would show two spoke patterns.
+`config/__tests__/pedTypes.test.ts` fails if a type is missing its image, sheet or animation.
+
+Birds (`bird_a` a pigeon, `bird_b` a seagull) are one wings-spread pose each, both facing left.
+The AI would not draw a wings-down pose, whether from an edit or a fresh prompt, and squashing
+the sprite to fake a wingbeat looked wrong, so the birds soar: the sprite is never scaled
+non-uniformly, `helpers/glide.ts` gives a slow rise and fall and turns the bird to point along
+its path. Four birds cross the sky above the roofline and re-roll species, height, speed and
+size (uniformly) on every wrap; `config/__tests__/birdTypes.test.ts` fails if a species is
+missing its image. If a real two-pose wing sheet ever turns up, add a sheet and a flap animation
+like the walkers have.
 
 Flames are separate sprites (`flame_a`, `flame_b`) swapped on a shared timer in
 `LibraryScene`, so candles, braziers and sconces are static bodies.
