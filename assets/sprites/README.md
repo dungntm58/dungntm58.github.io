@@ -32,10 +32,24 @@ Sheets are horizontal strips with a fixed frame size (declared in the manifest):
 | `player_side` | 3 | 0 = long stride, 1 = passing pose mid-walk, 2 = standing still with feet together (idle); faces left |
 | `player_front` / `player_back` | 3 | 0 = standing, 1/2 = a foot lifted; walk plays 1,0,2,0 |
 | `ped_a`, `ped_b`, `ped_c` | 2 | stride / standing; `ped_a` and `ped_b` face left, `ped_c` faces right |
-| `ped_suit`, `ped_jogger` | 2 | long stride / a second pose (narrower stride, or both feet down); face right. The AI would not draw the suit's legs together, so it is a stride swap |
+| `ped_suit` | 8 | a full walk cycle in play order: contact, down, passing, up, then the same four with the legs and arms swapped; faces right. Frame is 72×111 (the passing frames stand taller) |
+| `ped_jogger` | 8 | a full run cycle in play order: contact, down, push-off, flight, then the same four with the legs and arms swapped; faces right. Frame is 90×105 (frames 3 and 7 are airborne) |
 | `librarian_walk` | 2 | 0 = long stride, 1 = standing, feet together; faces left, flipped for rightward travel |
 | `librarian_read` | 2 | 0 = quill raised to the inkwell, 1 = writing in the open manuscript (rest pose); drawn facing SW, flipped to face SE |
 | `librarian_station` | 1 | the same working desk WITHOUT the monk, registered to `librarian_read` |
+
+`ped_suit` and `ped_jogger` were not drawn by the AI: it only ever returns one stride, so the other phases
+(passing, and the other leg leading) could not be generated. Both are rigs built from the original stride
+frame, with the far limbs drawn about 20% darker so the swap reads.
+
+`ped_suit` keeps the original head and jacket pixels (the jacket's back tail sways slightly), and the
+briefcase with its hand and cuff, which hangs from a sleeve that swings a few degrees. The seat, both
+trouser legs and the far arm are redrawn as shaped limbs, and the original front shoe is rotated onto each
+ankle.
+
+`ped_jogger` goes further: only her head, hood, drawstrings, fist and sneaker are original pixels. The torso,
+pelvis, both legs and both arms are redrawn as shaped limbs on a skeleton calibrated against the original
+stride frame, so the arms swing opposite the legs and the ponytail bounces.
 
 Cars are single images, 400px wide (`car_white`, `car_red`, `car_yellow`, `car_blue`,
 `car_van`, `car_pickup`, `car_coupe`, `car_police`); `wheel_<name>.png` is a disc cut from
