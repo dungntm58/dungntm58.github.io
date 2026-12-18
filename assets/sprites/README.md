@@ -31,16 +31,22 @@ Sheets are horizontal strips with a fixed frame size (declared in the manifest):
 | --- | --- | --- |
 | `player_side` | 3 | 0 = long stride, 1 = passing pose mid-walk, 2 = standing still with feet together (idle); faces left |
 | `player_front` / `player_back` | 3 | 0 = standing, 1/2 = a foot lifted; walk plays 1,0,2,0 |
-| `ped_a`, `ped_b`, `ped_c` | 2 | stride / standing; `ped_a` and `ped_b` face left, `ped_c` faces right |
+| `ped_a`, `ped_b`, `ped_c` | 8 | a full walk cycle in play order: contact, down, passing, up, then the same four with the legs swapped; `ped_a` and `ped_b` face left, `ped_c` faces right. Frames are 70×100, 66×97, 67×98 |
 | `ped_suit` | 8 | a full walk cycle in play order: contact, down, passing, up, then the same four with the legs and arms swapped; faces right. Frame is 72×111 (the passing frames stand taller) |
 | `ped_jogger` | 8 | a full run cycle in play order: contact, down, push-off, flight, then the same four with the legs and arms swapped; faces right. Frame is 90×105 (frames 3 and 7 are airborne) |
 | `librarian_walk` | 2 | 0 = long stride, 1 = standing, feet together; faces left, flipped for rightward travel |
 | `librarian_read` | 2 | 0 = quill raised to the inkwell, 1 = writing in the open manuscript (rest pose); drawn facing SW, flipped to face SE |
 | `librarian_station` | 1 | the same working desk WITHOUT the monk, registered to `librarian_read` |
 
-`ped_suit` and `ped_jogger` were not drawn by the AI: it only ever returns one stride, so the other phases
-(passing, and the other leg leading) could not be generated. Both are rigs built from the original stride
-frame, with the far limbs drawn about 20% darker so the swap reads.
+`ped_a`, `ped_b`, `ped_c`, `ped_suit` and `ped_jogger` were not drawn by the AI: it only ever returns one stride,
+so the other phases (passing, and the other leg leading) could not be generated. They are rigs built from the
+original stride frame, with the far limb drawn about 8% darker so the swap reads.
+
+`ped_a` keeps her head, hair, red jacket and hand; her blue jeans and trouser seat are redrawn, and the original
+brown boot is rotated onto each ankle. `ped_b` keeps his head, hoodie and hand; his grey trousers and seat are
+redrawn, with the original black shoe on each ankle. `ped_c` keeps her head, ponytail, yellow coat, backpack and
+hand; her black tights are redrawn, with the original white sneaker on each ankle. All three near arms swing
+opposite the near leg, with the original hand rotating at the wrist.
 
 `ped_suit` keeps the original head and jacket pixels (the jacket's back tail sways slightly), and the
 briefcase with its hand and cuff, which hangs from a sleeve that swings a few degrees. The seat, both
